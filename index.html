@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Opportunity Desk</title>
+<style>
+:root{--bg:#f5f6f4;--surface:#fff;--fg:#1c2421;--muted:#5d6a64;--line:#dde2de;--accent:#0f6b57;--accent-fg:#fff;--good:#1d7a45;--warn:#a25b00;--bad:#b3261e;--chip:#e8efeb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121715;--surface:#1a211e;--fg:#e6ece8;--muted:#9aa8a1;--line:#2b3631;--accent:#4cc3a4;--accent-fg:#06231b;--good:#5bc58a;--warn:#e0a24a;--bad:#f08a82;--chip:#24302b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:1.6rem;margin:0}
+header{display:flex;gap:12px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+header p{margin:0;color:var(--muted)}
+.stats,.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--muted);font-size:.8rem}
+.stat b{display:block;font-size:1.2rem;color:var(--fg);font-variant-numeric:tabular-nums}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-width:0}
+button{cursor:pointer}button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#q{flex:1 1 220px}
+.list{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;width:100%;text-align:left;background:none}
+.row:last-child{border-bottom:0}.row:hover{background:var(--chip)}
+.t b{display:block;overflow-wrap:anywhere}.t span{font-size:.78rem;color:var(--muted)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:.72rem;padding:2px 8px;border-radius:99px;background:var(--chip);white-space:nowrap;font-variant-numeric:tabular-nums}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.empty{padding:28px 16px;color:var(--muted);text-align:center}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:1.2rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label{font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.note{color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Opportunity Desk</h1><p id="sub">Loading…</p></div>
+    <div class="bar"><button id="btnExport">Export my progress</button><label class="note" style="flex-direction:row;align-items:center">Import progress <input id="impFile" type="file" accept=".json"></label></div>
+  </header>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search name, type or notes" aria-label="Search">
+    <select id="fType" aria-label="Type"><option value="">All types</option></select>
+    <select id="fApp" aria-label="My status"><option value="">Any status</option></select>
+    <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="fOpen" checked> Open only</label>
+    <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="fKe"> Kenya only</label>
+  </div>
+  <div class="list" id="list"><div class="empty">Loading…</div></div>
+  <section class="panel" id="detail" hidden></section>
+</div>
+<script>
+(function(){
+var STATUS=["Not started","Preparing","Ready for review","Submitted","Result","Skipped"];
+var KEY="opportunity-desk-progress-v1";
+var $=function(i){return document.getElementById(i)};
+var recs=[],prog={},sel=null;
+var today=new Date().toISOString().slice(0,10);
+try{prog=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function daysLeft(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||""))return null;return Math.round((Date.parse(d)-Date.parse(today))/864e5)}
+function st(r){return (prog[r.id]&&prog[r.id].app)||"Not started"}
+function isOpen(r){var d=daysLeft(r.deadline);if(r.tier==="Closed")return false;return d===null||d>=0}
+function isKe(r){return /^Kenya/i.test(r.name)}
+function uniq(k){var s={};recs.forEach(function(r){if(r[k])s[r[k]]=1});return Object.keys(s).sort()}
+function fill(el,vals){var cur=el.value,first=el.options[0].outerHTML;el.innerHTML=first+vals.map(function(v){return"<option>"+esc(v)+"</option>"}).join("");el.value=vals.indexOf(cur)>=0?cur:""}
+function render(){
+  var open=recs.filter(isOpen).length,soon=recs.filter(function(r){var d=daysLeft(r.deadline);return d!==null&&d>=0&&d<=7}).length,mine=recs.filter(function(r){return st(r)!=="Not started"}).length;
+  $("sub").textContent=recs.length+" records · today is "+today;
+  $("stats").innerHTML=[["Records",recs.length],["Still open",open],["Due in 7 days",soon],["In progress or done",mine]].map(function(s){return'<div class="stat"><b>'+s[1]+"</b>"+s[0]+"</div>"}).join("");
+  fill($("fType"),uniq("type"));fill($("fApp"),STATUS);
+  var q=$("q").value.toLowerCase(),ty=$("fType").value,ap=$("fApp").value,op=$("fOpen").checked,ke=$("fKe").checked;
+  var rows=recs.filter(function(r){
+    if(op&&!isOpen(r))return false;if(ke&&!isKe(r))return false;if(ty&&r.type!==ty)return false;if(ap&&st(r)!==ap)return false;
+    if(q&&(r.name+" "+r.type+" "+r.notes).toLowerCase().indexOf(q)<0)return false;return true});
+  rows.sort(function(a,b){var x=daysLeft(a.deadline),y=daysLeft(b.deadline);if(x===null)x=9999;if(y===null)y=9999;if((x<0)!==(y<0))return x<0?1:-1;return Math.abs(x)-Math.abs(y)});
+  $("list").innerHTML=rows.length?rows.map(function(r){var d=daysLeft(r.deadline),c=d===null?"":d<0?"bad":d<=7?"warn":"good";
+    return'<button class="row" data-id="'+esc(r.id)+'"><span class="t"><b>'+esc(r.name)+"</b><span>"+esc(r.type)+(r.funding?" · "+esc(r.funding):"")+'</span></span><span class="meta"><span class="pill">'+esc(st(r))+'</span><span class="pill '+c+'">'+(d===null?"No date":d<0?"closed "+(-d)+"d ago":d===0?"today":d+" days")+"</span></span></button>"}).join(""):'<div class="empty">No records match these filters.</div>';
+  if(sel)detail();
+}
+function detail(){
+  var r=recs.filter(function(x){return x.id===sel})[0],p=$("detail");if(!r){p.hidden=true;return}
+  var pr=prog[r.id]||{};p.hidden=false;
+  p.innerHTML='<div class="bar" style="justify-content:space-between"><h2>'+esc(r.name)+'</h2><button id="close">Close</button></div>'+
+  '<div class="note">'+esc(r.type)+" · deadline "+esc(r.deadline||"none")+" · "+esc(r.funding||"funding unknown")+" · "+(r.checked==="Yes"?"checked on official page":"not checked on official page")+(/^https:\/\//.test(r.link||"")?' · <a href="'+esc(r.link)+'" target="_blank" rel="noopener">open page</a>':"")+"</div>"+
+  (r.notes?'<div class="note"><b>Notes:</b> '+esc(r.notes)+"</div>":"")+
+  '<div class="grid2"><label>My status<select id="dApp">'+STATUS.map(function(s){return"<option"+(st(r)===s?" selected":"")+">"+s+"</option>"}).join("")+'</select></label><label>My next step<input id="dNext" value="'+esc(pr.next||"")+'"></label></div>'+
+  '<div class="bar"><button class="primary" id="dSave">Save in this browser</button><button id="dPrompt">Copy plan prompt</button><span class="note" id="dMsg"></span></div>';
+  $("close").onclick=function(){sel=null;p.hidden=true};
+  $("dSave").onclick=function(){prog[r.id]={app:$("dApp").value,next:$("dNext").value};persist();$("dMsg").textContent="Saved";render()};
+  $("dPrompt").onclick=function(){
+    var t="Write a practical application plan for this opportunity. Today is "+today+". Use only these facts; say what to check where something is missing. Give: a verdict, eligibility checks, documents to prepare, a dated checklist working back from the deadline with hours per step, and risks.\n\nName: "+r.name+"\nType: "+r.type+"\nDeadline: "+(r.deadline||"none")+"\nFunding: "+(r.funding||"")+"\nNotes: "+(r.notes||"")+"\nLink: "+(r.link||"")+"\n\nMy profile: (paste your profile here)";
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("dMsg").textContent="Prompt copied. Paste it into Claude with your profile."}).catch(function(){$("dMsg").textContent="Could not copy."})};
+  p.scrollIntoView({block:"nearest"});
+}
+$("list").onclick=function(e){var b=e.target.closest(".row");if(b){sel=b.getAttribute("data-id");detail()}};
+["q","fType","fApp","fOpen","fKe"].forEach(function(i){$(i).addEventListener("input",render)});
+$("btnExport").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(prog,null,1)],{type:"application/json"}));a.download="my-progress.json";a.click()};
+$("impFile").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{prog=JSON.parse(rd.result);persist();render()}catch(e){}};rd.readAsText(f)};
+fetch("data/opportunities.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){recs=d;render()}).catch(function(){$("list").innerHTML='<div class="empty">Could not load data/opportunities.json. Serve the folder over http, for example with GitHub Pages.</div>'});
+})();
+</script>
+</body>
+</html>
