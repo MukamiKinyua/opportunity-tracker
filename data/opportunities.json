@@ -984,5 +984,21 @@
   "notes": "Found 2026-12-04. Deadline 15 Jan 2027 seen only in a third-party search snippet (scholarshipregion.com); official page could not be opened (network blocked). Confirm deadline, eligibility and link on the CMU-Africa site.",
   "tier": "Next 4 weeks",
   "type": "Scholarship"
+ },
+ {
+  "id": "changemakers-responsible-tech-ai-2027",
+  "name": "Changemakers for Responsible Tech & AI 2027 (ChangemakerXchange, SAP, EY)",
+  "link": "https://www.opportunitiesforafricans.com/?p=103547",
+  "type": "Fellowship",
+  "grade": "",
+  "deadline": "2027-01-06",
+  "tier": "Next 4 weeks",
+  "funding": "Funded (per listing)",
+  "checked": "No",
+  "notes": "Found 2026-12-05 via search snippet on aggregator: applications opened 30 Nov 2026, deadline 6 Jan 2027, interviews mid-Jan to mid-Feb. Official page not opened (fetch blocked); eligibility for Kenyans not verified.",
+  "fitNote": "Not assessed",
+  "app": "Not started",
+  "next": "",
+  "addedBy": "Daily scan 2026-12-05"
  }
 ]
