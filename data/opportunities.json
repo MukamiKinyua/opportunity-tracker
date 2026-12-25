@@ -14,7 +14,7 @@
   "perks": "Fully funded 150-hour programme with an ECTS-credited diploma; in-person capstone week.",
   "startBy": "2026-12-09",
   "status": "Doable",
-  "tier": "Next 4 weeks",
+  "tier": "Closed",
   "type": "Program"
  },
  {
@@ -48,7 +48,7 @@
   "perks": "Apart sprints: research mentorship, a team, and a path to Apart Lab fellowships for good submissions.",
   "startBy": "2026-12-09",
   "status": "Doable",
-  "tier": "Next 4 weeks",
+  "tier": "Closed",
   "type": "Hackathon"
  },
  {
@@ -96,7 +96,7 @@
   "name": "Base Stocks Maxxing (build challenge)",
   "next": "Check rules",
   "notes": "Listed with 5 Dec 2026 date; format and eligibility not confirmed.",
-  "tier": "This week",
+  "tier": "Closed",
   "type": "Hackathon"
  },
  {
@@ -112,7 +112,7 @@
   "name": "University of Cambridge graduate admissions, October 2027 entry",
   "next": "Confirm course deadline on official page",
   "notes": "Unverified lead from aggregators: rounds on 8 Dec 2026 or 6 Jan 2027 depending on course. Confirm on the Cambridge admissions page.",
-  "tier": "Next 4 weeks",
+  "tier": "Closed",
   "type": "Scholarship"
  },
  {
@@ -128,7 +128,7 @@
   "name": "Canonical: Junior Ubuntu Software Engineer (remote, open to Kenya)",
   "next": "",
   "notes": "Found 2026-12-03 via search snippet: remote, open to Kenya, posted 28 Nov 2026, due 5 Dec 2026. Fuzu page could not be fetched (host blocked); official Canonical careers page not checked.",
-  "tier": "This week",
+  "tier": "Closed",
   "type": "Job"
  },
  {
@@ -210,7 +210,7 @@
   "perks": "",
   "startBy": "2026-12-04",
   "status": "Doable",
-  "tier": "Next 4 weeks",
+  "tier": "Closed",
   "type": "PhD / research"
  },
  {
@@ -338,7 +338,7 @@
   "name": "ITU-Kazakhstan Digital and AI skills for Africa",
   "next": "",
   "notes": "Listed 15 Dec 2026 deadline for early-2027 programmes. Needs basic computer literacy and English.",
-  "tier": "Next 4 weeks",
+  "tier": "Closed",
   "type": "Bootcamp"
  },
  {
@@ -594,7 +594,7 @@
   "name": "Kenya: KRA graduate internship, Jan to Dec 2027 intake",
   "next": "Check ICT placements",
   "notes": "Reported deadline 14 Dec 2026 (confirm on KRA page). 12-month placement, not tech-specific; ICT roles may exist.",
-  "tier": "Next 4 weeks",
+  "tier": "Closed",
   "type": "Internship"
  },
  {
@@ -740,7 +740,7 @@
   "perks": "",
   "startBy": "2026-12-07",
   "status": "Doable",
-  "tier": "Next 4 weeks",
+  "tier": "Closed",
   "type": "Scholarship"
  },
  {
@@ -820,7 +820,7 @@
   "name": "QNX Global Hackathon 2026 ($50,000 prizes)",
   "next": "",
   "notes": "Found 2026-12-03 via several aggregator and press-release sources: global, runs on Devpost, must run on or target QNX 8.0, deadline 15 Dec 2026 2pm EST. Official Devpost page not fetched; confirm eligibility for Kenya.",
-  "tier": "Next 4 weeks",
+  "tier": "Closed",
   "type": "Hackathon"
  },
  {
@@ -966,7 +966,7 @@
   "perks": "",
   "startBy": "2026-12-09",
   "status": "Doable",
-  "tier": "Next 4 weeks",
+  "tier": "Closed",
   "type": "Competition"
  },
  {
@@ -986,19 +986,35 @@
   "type": "Scholarship"
  },
  {
-  "id": "changemakers-responsible-tech-ai-2027",
-  "name": "Changemakers for Responsible Tech & AI 2027 (ChangemakerXchange, SAP, EY)",
-  "link": "https://www.opportunitiesforafricans.com/?p=103547",
-  "type": "Fellowship",
-  "grade": "",
-  "deadline": "2027-01-06",
-  "tier": "Next 4 weeks",
-  "funding": "Funded (per listing)",
-  "checked": "No",
-  "notes": "Found 2026-12-05 via search snippet on aggregator: applications opened 30 Nov 2026, deadline 6 Jan 2027, interviews mid-Jan to mid-Feb. Official page not opened (fetch blocked); eligibility for Kenyans not verified.",
-  "fitNote": "Not assessed",
+  "addedBy": "Daily scan 2026-12-05",
   "app": "Not started",
+  "checked": "No",
+  "deadline": "2027-01-06",
+  "fitNote": "Not assessed",
+  "funding": "Funded (per listing)",
+  "grade": "",
+  "id": "changemakers-responsible-tech-ai-2027",
+  "link": "https://www.opportunitiesforafricans.com/?p=103547",
+  "name": "Changemakers for Responsible Tech & AI 2027 (ChangemakerXchange, SAP, EY)",
   "next": "",
-  "addedBy": "Daily scan 2026-12-05"
+  "notes": "Found 2026-12-05 via search snippet on aggregator: applications opened 30 Nov 2026, deadline 6 Jan 2027, interviews mid-Jan to mid-Feb. Official page not opened (fetch blocked); eligibility for Kenyans not verified.",
+  "tier": "Next 4 weeks",
+  "type": "Fellowship"
+ },
+ {
+  "addedBy": "Daily scan 2026-12-25",
+  "app": "Not started",
+  "checked": "No",
+  "deadline": "2027-01-24",
+  "fitNote": "Not assessed",
+  "funding": "Not stated",
+  "grade": "",
+  "id": "qualcomm-make-in-africa-2027",
+  "link": "https://www.opportunitiesforafricans.com/?p=103616",
+  "name": "Qualcomm Make in Africa Startup Mentorship Program 2027",
+  "next": "",
+  "notes": "Found 2026-12-25 via search snippet on an aggregator page (application window 17 Nov 2026 to 24 Jan 2027). Official page not read (host unreachable). Startup-oriented; funding and eligibility unverified.",
+  "tier": "Next 4 weeks",
+  "type": "Mentorship"
  }
 ]
