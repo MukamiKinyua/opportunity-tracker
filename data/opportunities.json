@@ -1016,5 +1016,37 @@
   "notes": "Found 2026-12-25 via search snippet on an aggregator page (application window 17 Nov 2026 to 24 Jan 2027). Official page not read (host unreachable). Startup-oriented; funding and eligibility unverified.",
   "tier": "Next 4 weeks",
   "type": "Mentorship"
+ },
+ {
+  "addedBy": "Daily scan 2026-12-27",
+  "app": "Not started",
+  "checked": "No",
+  "deadline": "2027-01-06",
+  "fitNote": "Not assessed",
+  "funding": "",
+  "grade": "",
+  "id": "openai-foundation-fellowship-2027",
+  "link": "https://scholarshipsforafricans.com/scholarships/openai-foundation-fellowship-2027",
+  "name": "OpenAI Foundation Fellowship 2027",
+  "next": "",
+  "notes": "Found 2026-12-27 via search snippet: deadline 6 Jan 2027 11:59pm Pacific (aggregator, not official). Official page not read (host unreachable from scan). Eligibility and funding not verified; find the official OpenAI Foundation page.",
+  "tier": "Urgent",
+  "type": "Fellowship"
+ },
+ {
+  "addedBy": "Daily scan 2026-12-27",
+  "app": "Not started",
+  "checked": "No",
+  "deadline": "2027-01-22",
+  "fitNote": "Not assessed",
+  "funding": "",
+  "grade": "",
+  "id": "africa-aipreneur-prize-2027",
+  "link": "https://opportunitydesk.org/2026/12/18/africa-aipreneur-prize-2027/",
+  "name": "Africa AiPreneur Prize 2027",
+  "next": "",
+  "notes": "Found 2026-12-27 via search snippet (opportunitydesk post dated 18 Dec 2026): deadline 22 Jan 2027; open to Africans, diaspora and non-Africans building solutions in Africa. Official page not read (host unreachable). Prize amount not verified.",
+  "tier": "Open",
+  "type": "Prize"
  }
 ]
